@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- API pública del módulo Contratos: los eventos de integración que publica. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\CasaEmpenos.Shared\CasaEmpenos.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,60 @@
+### Requests de ejemplo (VS Code REST Client / Rider / Visual Studio).
+### La cookie de sesión se guarda sola después del login.
+
+@api = http://localhost:8080
+# La contraseña de demo es la que definiste en .env (SEED_PASSWORD_DEMO) o en user-secrets.
+# Escríbela acá solo en tu copia local; no la subas al repo.
+@passwordDemo = REEMPLAZAR
+
+### Login como tasador
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "tasador@demo.py", "password": "{{passwordDemo}}" }
+
+### Usuario actual
+GET {{api}}/api/auth/me
+
+### Buscar clientes
+GET {{api}}/api/v1/clientes?q=benitez
+
+### Parámetros para el formulario de alta (topes legales vigentes)
+GET {{api}}/api/v1/contratos/parametros?moneda=PYG
+
+### Abrir un contrato (reemplazar clienteId)
+POST {{api}}/api/v1/contratos
+Content-Type: application/json
+
+{
+  "clienteId": "00000000-0000-0000-0000-000000000000",
+  "moneda": "PYG",
+  "capital": 1000000,
+  "plazoDias": 30,
+  "tasaInteresMensual": 0.02,
+  "tasaConservacionMensual": 0.01,
+  "gastoTasacion": 50000,
+  "factorPunitorio": 0.3,
+  "prendas": [
+    {
+      "descripcion": "Cadena de oro 18k, 12 g",
+      "categoria": "Joyeria",
+      "valorTasacion": 2000000,
+      "atributos": { "quilates": "18", "pesoGramos": "12" }
+    }
+  ]
+}
+
+### Login como cajero (para renovar / rescatar / ver caja)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "cajero@demo.py", "password": "{{passwordDemo}}" }
+
+### Rescatar (reemplazar id)
+POST {{api}}/api/v1/contratos/00000000-0000-0000-0000-000000000000/rescate
+
+### Movimientos de caja de hoy (el ingreso aparece unos segundos después, vía outbox)
+GET {{api}}/api/v1/caja/movimientos
+
+### Artículos en venta (requiere sesión)
+GET {{api}}/api/v1/ventas/articulos

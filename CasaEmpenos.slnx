@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CasaEmpenos.Api/CasaEmpenos.Api.csproj" />
+    <Project Path="src/CasaEmpenos.Shared/CasaEmpenos.Shared.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Clientes/">
+    <Project Path="src/Modules/Clientes/CasaEmpenos.Modules.Clientes/CasaEmpenos.Modules.Clientes.csproj" />
+    <Project Path="src/Modules/Clientes/CasaEmpenos.Modules.Clientes.Contracts/CasaEmpenos.Modules.Clientes.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Contratos/">
+    <Project Path="src/Modules/Contratos/CasaEmpenos.Modules.Contratos/CasaEmpenos.Modules.Contratos.csproj" />
+    <Project Path="src/Modules/Contratos/CasaEmpenos.Modules.Contratos.Contracts/CasaEmpenos.Modules.Contratos.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Caja/">
+    <Project Path="src/Modules/Caja/CasaEmpenos.Modules.Caja/CasaEmpenos.Modules.Caja.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Ventas/">
+    <Project Path="src/Modules/Ventas/CasaEmpenos.Modules.Ventas/CasaEmpenos.Modules.Ventas.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CasaEmpenos.Modules.Contratos.Tests/CasaEmpenos.Modules.Contratos.Tests.csproj" />
+    <Project Path="tests/CasaEmpenos.ArchitectureTests/CasaEmpenos.ArchitectureTests.csproj" />
+    <Project Path="tests/CasaEmpenos.Api.IntegrationTests/CasaEmpenos.Api.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

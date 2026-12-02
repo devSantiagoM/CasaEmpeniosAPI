@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Secretos de desarrollo (cadena de conexión, contraseña de demo) fuera del repo: dotnet user-secrets -->
+    <UserSecretsId>casa-empenos-api</UserSecretsId>
+  </PropertyGroup>
+
+  <!-- Host: compone los módulos, configura auth, OpenAPI y middleware. No contiene reglas de negocio. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CasaEmpenos.Shared\CasaEmpenos.Shared.csproj" />
+    <ProjectReference Include="..\Modules\Clientes\CasaEmpenos.Modules.Clientes\CasaEmpenos.Modules.Clientes.csproj" />
+    <ProjectReference Include="..\Modules\Contratos\CasaEmpenos.Modules.Contratos\CasaEmpenos.Modules.Contratos.csproj" />
+    <ProjectReference Include="..\Modules\Caja\CasaEmpenos.Modules.Caja\CasaEmpenos.Modules.Caja.csproj" />
+    <ProjectReference Include="..\Modules\Ventas\CasaEmpenos.Modules.Ventas\CasaEmpenos.Modules.Ventas.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CasaEmpenos.Api.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

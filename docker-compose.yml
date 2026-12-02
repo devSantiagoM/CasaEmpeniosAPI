@@ -1,0 +1,40 @@
+# Entorno local completo: PostgreSQL + API.
+#
+# Las contraseñas NO están en este archivo: Docker Compose las lee de un archivo .env
+# (que no se sube al repo). La primera vez:
+#   copia .env.example a .env y completa los valores.
+#
+#   docker compose up --build        → API en http://localhost:8080
+#   docker compose up db -d          → solo la base (para correr la API con dotnet run o los tests)
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: casa_empenos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD. Copia .env.example a .env y completalo}
+    ports:
+      - "127.0.0.1:5432:5432"   # solo accesible desde tu máquina, no desde la red
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d casa_empenos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Database: "Host=db;Port=5432;Database=casa_empenos;Username=postgres;Password=${POSTGRES_PASSWORD};Include Error Detail=true"
+      Seed__DatosDemo: "true"
+      Seed__PasswordDemo: ${SEED_PASSWORD_DEMO:?Falta SEED_PASSWORD_DEMO. Copia .env.example a .env y completalo}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

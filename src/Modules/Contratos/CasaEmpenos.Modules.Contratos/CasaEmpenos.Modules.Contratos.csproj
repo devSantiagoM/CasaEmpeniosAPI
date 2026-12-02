@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\CasaEmpenos.Shared\CasaEmpenos.Shared.csproj" />
+    <ProjectReference Include="..\CasaEmpenos.Modules.Contratos.Contracts\CasaEmpenos.Modules.Contratos.Contracts.csproj" />
+    <!-- Contratos consulta clientes solo a través de su API pública -->
+    <ProjectReference Include="..\..\Clientes\CasaEmpenos.Modules.Clientes.Contracts\CasaEmpenos.Modules.Clientes.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CasaEmpenos.Modules.Contratos.Tests" />
+    <InternalsVisibleTo Include="CasaEmpenos.Api.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

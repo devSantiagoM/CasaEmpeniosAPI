@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- API pública del módulo Clientes: lo único que otros módulos pueden referenciar. -->
+
+</Project>

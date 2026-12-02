@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\CasaEmpenos.Shared\CasaEmpenos.Shared.csproj" />
+    <ProjectReference Include="..\CasaEmpenos.Modules.Clientes.Contracts\CasaEmpenos.Modules.Clientes.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CasaEmpenos.Api.IntegrationTests" />
+  </ItemGroup>
+
+</Project>
